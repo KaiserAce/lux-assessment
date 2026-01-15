@@ -5,7 +5,6 @@
 	import { Search, RotateCcw } from '@lucide/svelte';
 	import { fade, fly } from 'svelte/transition';
 
-	// State Management
 	let location = $state<string>('');
 	let type = $state<string>('');
 	let sort = $state<string>('Newest First');
@@ -15,7 +14,6 @@
 	let minPrice = $state('');
 	let maxPrice = $state('');
 
-	// Reusable style for Select Content to ensure luxury look & visibility
 	const selectContentClass =
 		'z-50 min-w-[200px] rounded-none border border-charcoal/10 bg-white p-2 shadow-2xl font-sans text-[10px] tracking-widest uppercase';
 	const selectItemClass =

@@ -1,114 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
 @import "tailwindcss";
 @import 'tw-animate-css';
 
 @theme {
-  /* Brand Colors */
   --color-gold: #C5A059;
   --color-gold-light: #D9C292;
   --color-charcoal: #1A1A1A;
   --color-charcoal-light: #333333;
   --color-cream: #F5F3F0;
-  /* UI Colors mapped to existing naming conventions */
+
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-charcoal);
   --color-border: #E5E7EB;
   --color-muted-foreground: #666666;
-  --color-background: #F5F3F0;
-  --color-foreground: #1A1A1A;
+  --color-divider: rgba(26, 26, 26, 0.08);
 
-  /* Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
-  /* Spacing & Radius */
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.5rem;
+
+  @keyframes slow-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(8px); }
+  }
+  @keyframes reveal-up {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+      clip-path: inset(100% 0 0 0); 
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  --animation-reveal: reveal-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Base styles for shadcn-like variables (if using component libraries) */
 @layer base {
   :root {
-    --background: 30 20% 96%;
-    --foreground: 0 0% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 0 0% 10%;
-    --primary-foreground: 30 20% 96%;
-    --secondary: 30 15% 92%;
-    --secondary-foreground: 0 0% 10%;
-    --muted: 30 10% 90%;
+    --background: 36 12% 95%;      
+    --foreground: 0 0% 10%;        
+    --primary: 0 0% 10%;           
+    --accent: 39 50% 56%; 
     --muted-foreground: 0 0% 40%;
-    --accent: 40 45% 60%;
-    --accent-foreground: 0 0% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
     --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 40 45% 60%;
   }
 }
 
-@keyframes breathe {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translateY(0);
+@layer utilities {
+  .animate-slow-scroll {
+    display: flex;
+    width: max-content;
+    animation: slow-scroll 80s linear infinite;
+    -webkit-overflow-scrolling: touch; 
+    
+    &:hover, &:active, &:focus-within {
+      animation-play-state: paused;
+    }
   }
-  50% {
-    opacity: 1;
-    transform: translateY(8px);
-  }
-}
 
-.animate-slow-scroll {
-	display: flex;
-	width: max-content;
-	animation: slow-scroll 80s linear infinite;
-	/* Allow momentum scrolling on mobile */
-	-webkit-overflow-scrolling: touch; 
-}
-
-/* Hide scrollbar but keep functionality */
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hide {
+  .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
-}
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 
-/* Pause animation on hover OR when user is actively scrolling/touching */
-.animate-slow-scroll:hover,
-.animate-slow-scroll:active,
-.animate-slow-scroll:focus-within {
-	animation-play-state: paused;
-}
-
-@keyframes slow-scroll {
-	0% { transform: translateX(0); }
-	100% { transform: translateX(-50%); }
-}
-
-
-.font-serif {
-	font-family: 'Playfair Display', serif; /* Or your preferred luxury serif */
-}
-
-.font-sans {
-	font-family: 'Inter', sans-serif; /* Or your preferred clean sans-serif */
-	letter-spacing: 0.05em;
-}
-
-.text-gold {
-	color: #b8a06b;
-}
-
-.text-charcoal {
-	color: #1a1a1a;
-}
-
-.bg-cream {
-	background-color: #fcfbf7;
+  .animate-reveal {
+    animation: reveal-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    clip-path: inset(100% 0 0 0);
+  }
 }

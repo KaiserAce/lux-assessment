@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { MapPin, Mail, Phone, Instagram, Facebook, Linkedin } from '@lucide/svelte';
+	import { MapPin, Phone, Instagram, Facebook, Linkedin } from '@lucide/svelte';
+	import YelpIcon from '$lib/assets/icons/YelpIcon.svelte';
 	const currentYear = new Date().getFullYear();
 
 	function scrollToTop() {
@@ -7,59 +8,97 @@
 	}
 </script>
 
-<footer class="border-t border-border bg-white pt-12 pb-6 text-charcoal">
-	<div class="mx-auto max-w-[1600px] px-4 lg:px-6">
-		<div class="mb-16 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-			<div class="space-y-6">
-				<div class="h-30 w-80">
-					<img src="logo.svg" alt="Logo" class="h-full w-full object-contain object-left" />
+<footer class="border-t border-border bg-background pt-20 pb-12 text-foreground">
+	<div class="mx-auto max-w-[1400px] px-6">
+		<div class="flex flex-col flex-wrap justify-between gap-x-12 gap-y-16 lg:flex-row">
+			<div class="flex flex-col space-y-8 lg:max-w-[400px]">
+				<div class="h-16">
+					<img
+						src="logo.svg"
+						alt="Marci Metzger Homes"
+						class="h-full w-auto object-contain object-left"
+					/>
 				</div>
-				<div class="flex gap-5">
-					<a href="/" class="text-charcoal/40 transition-colors hover:text-gold"
-						><Instagram size={18} /></a
+				<div class="flex gap-6">
+					<a
+						href="https://www.facebook.com/MarciHomes/"
+						class="text-foreground transition-colors hover:text-gold"
 					>
-					<a href="/" class="text-charcoal/40 transition-colors hover:text-gold"
-						><Facebook size={18} /></a
+						<Facebook size={20} strokeWidth={1.2} />
+					</a>
+					<a
+						href="https://www.instagram.com/marciandlauren_nvrealtors/"
+						class="text-foreground transition-colors hover:text-gold"
 					>
-					<a href="/" class="text-charcoal/40 transition-colors hover:text-gold"
-						><Linkedin size={18} /></a
+						<Instagram size={20} strokeWidth={1.2} />
+					</a>
+					<a
+						href="https://www.linkedin.com/in/marci-metzger-30642496/"
+						class="text-foreground transition-colors hover:text-gold"
 					>
+						<Linkedin size={20} strokeWidth={1.2} />
+					</a>
+					<a
+						href="https://www.yelp.com/biz/xr3yQN_m2SgO0R_7S6p62w"
+						class="text-foreground transition-colors hover:text-gold"
+					>
+						<YelpIcon size={20} strokeWidth={1.5} />
+					</a>
 				</div>
 			</div>
 
-			<div class="space-y-6">
-				<h4 class="mb-4 font-serif text-lg font-medium tracking-widest text-charcoal uppercase">
-					Contact
-				</h4>
-				<div class="space-y-5 text-sm font-light text-muted-foreground">
-					<div class="flex items-center gap-3">
-						<Phone size={16} class="shrink-0 text-gold" />
-						<span>(123) 456-7890</span>
-					</div>
-					<div class="flex items-center gap-3">
-						<Mail size={16} class="shrink-0 text-gold" />
-						<span>concierge@estate.com</span>
-					</div>
-				</div>
+			<div class="flex min-w-[180px] flex-col space-y-8">
+				<h4 class="font-serif text-sm tracking-[0.3em] text-gold uppercase">Navigation</h4>
+				<ul
+					class="flex flex-col space-y-4 font-sans text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
+				>
+					<li><a href="/" class="transition-colors hover:text-gold">Home</a></li>
+					<li><a href="/" class="transition-colors hover:text-gold">Listings</a></li>
+					<li><a href="/" class="transition-colors hover:text-gold">Let's Move</a></li>
+					<li><a href="/" class="transition-colors hover:text-gold">About Us</a></li>
+				</ul>
+			</div>
+
+			<div class="flex min-w-[240px] flex-col space-y-8">
+				<h4 class="font-serif text-sm tracking-[0.3em] text-gold uppercase">Contact</h4>
+				<ul
+					class="flex flex-col space-y-5 font-sans text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
+				>
+					<li class="flex items-center gap-4">
+						<Phone size={14} class="text-gold" />
+						<a href="tel:2069196886" class="transition-colors hover:text-gold">(206) 919-6886</a>
+					</li>
+					<li class="flex items-start gap-4">
+						<MapPin size={14} class="mt-0.5 text-gold" />
+						<span class="leading-relaxed normal-case">
+							3190 HW-160, Suite F<br />
+							Pahrump, NV 89048
+						</span>
+					</li>
+				</ul>
 			</div>
 		</div>
 
 		<div
-			class="flex flex-col items-center justify-between gap-6 border-t border-border pt-6 md:flex-row"
+			class="mt-20 flex flex-col items-center justify-between gap-10 border-t border-border pt-12 md:flex-row"
 		>
-			<p class="text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
-				&copy; {currentYear} LUXURY ESTATE GROUP.
-			</p>
+			<div class="flex flex-col items-center gap-5 md:items-start">
+				<p
+					class="text-center font-sans text-[9px] tracking-[0.3em] text-muted-foreground uppercase md:text-left"
+				>
+					&copy; {currentYear} Marci METZGER Homes. All Rights Reserved.
+				</p>
+			</div>
 
 			<button
 				onclick={scrollToTop}
-				class="group flex items-center gap-3 text-[10px] tracking-[0.3em] text-charcoal uppercase transition-colors hover:text-gold"
+				class="group flex flex-row items-center gap-4 text-[9px] tracking-[0.4em] text-foreground uppercase transition-colors hover:text-gold"
 			>
-				Scroll to top
+				<span>Back to Top</span>
 				<div
-					class="flex h-8 w-8 items-center justify-center rounded-full border border-border transition-colors group-hover:border-gold"
+					class="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:-translate-y-1 group-hover:border-gold"
 				>
-					<span class="text-xs">↑</span>
+					<span class="text-lg">↑</span>
 				</div>
 			</button>
 		</div>

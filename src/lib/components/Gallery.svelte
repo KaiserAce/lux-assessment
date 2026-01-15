@@ -10,6 +10,23 @@
 	import img6 from '$lib/assets/gallery/6.webp';
 	import img7 from '$lib/assets/gallery/7.webp';
 
+	let visible = $state(false);
+
+	function intersect(node: HTMLElement) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0].isIntersecting) visible = true;
+			},
+			{ threshold: 0.1 }
+		);
+		observer.observe(node);
+		return {
+			destroy() {
+				observer.disconnect();
+			}
+		};
+	}
+
 	const images = [img1, img2, img3, img4, img5, img6, img7];
 	const displayImages = [...images, ...images];
 
@@ -26,41 +43,38 @@
 	}
 </script>
 
-<section class="overflow-hidden bg-cream py-8">
-	<div class="mb-12 px-6 text-center">
-		<h2
-			in:fly={{ y: 20, duration: 1000 }}
-			class="font-serif text-5xl tracking-tight text-charcoal md:text-7xl lg:text-8xl"
-		>
+<section use:intersect class="overflow-hidden bg-background py-16 lg:py-24">
+	<div class="mb-16 px-6 text-center {visible ? 'animate-reveal' : 'opacity-0'}">
+		<h2 class="font-serif text-5xl tracking-tight text-foreground md:text-7xl lg:text-8xl">
 			Gallery View
 		</h2>
-		<div class="mx-auto mt-6 h-[1px] w-24 bg-gold/30"></div>
+		<div class="mx-auto mt-8 h-px w-24 bg-gold/30"></div>
 	</div>
 
-	<div class="group/carousel relative border-y border-gold/10 bg-white">
-		<div
-			class="animate-slow-scroll scrollbar-hide flex snap-x snap-mandatory overflow-x-auto scroll-smooth py-6 whitespace-nowrap"
-		>
+	<div class="group/carousel relative border-y border-border bg-background">
+		<div class="animate-slow-scroll scrollbar-hide flex py-8">
 			{#each displayImages as item}
 				<button
 					onclick={() => openLightbox(item)}
-					class="inline-block cursor-pointer snap-center border-none px-2 outline-none"
+					class="inline-block cursor-pointer border-none px-3 outline-none"
 				>
-					<div class="group relative aspect-[16/10] h-[45vh] overflow-hidden shadow-2xl">
+					<div
+						class="group relative aspect-[16/10] h-[40vh] overflow-hidden rounded-sm shadow-2xl md:h-[50vh]"
+					>
 						<img
 							src={item}
 							alt="Gallery Item"
-							class="h-full w-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-110"
+							class="h-full w-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-105"
 						/>
 
 						<div
-							class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+							class="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
 						></div>
 
 						<div
-							class="absolute bottom-6 left-6 translate-y-4 text-left opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100"
+							class="absolute bottom-8 left-8 translate-y-4 text-left opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100"
 						>
-							<p class="font-sans text-[10px] tracking-widest text-gold uppercase">
+							<p class="font-sans text-[10px] tracking-[0.3em] text-gold-light uppercase">
 								Click to expand —
 							</p>
 						</div>
@@ -72,28 +86,31 @@
 
 	{#if selectedImage}
 		<div
-			class="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/95 px-4 backdrop-blur-sm"
-			transition:fade={{ duration: 300 }}
+			class="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/95 px-6 backdrop-blur-md"
+			transition:fade={{ duration: 400 }}
 		>
 			<button
 				onclick={closeLightbox}
-				class="absolute top-8 right-8 p-4 text-white transition-colors hover:text-gold"
+				class="absolute top-10 right-10 z-[110] p-4 text-background transition-colors hover:text-gold"
 			>
-				<X size={40} strokeWidth={1} />
+				<X size={48} strokeWidth={1} />
 			</button>
 
 			<div
-				class="relative flex max-h-[90vh] w-full max-w-7xl flex-col items-center"
-				in:fly={{ y: 20, duration: 500 }}
+				class="relative flex max-h-[85vh] w-full max-w-7xl flex-col items-center"
+				in:fly={{ y: 30, duration: 600 }}
 			>
 				<img
 					src={selectedImage}
 					alt="Expanded view"
-					class="h-full w-full border border-white/10 object-contain shadow-2xl"
+					class="max-h-full max-w-full border border-gold/10 object-contain shadow-[0_0_50px_rgba(0,0,0,0.5)]"
 				/>
 			</div>
 
-			<button class="absolute inset-0 -z-10 h-full w-full cursor-zoom-out" onclick={closeLightbox}
+			<button
+				class="absolute inset-0 -z-10 h-full w-full cursor-zoom-out"
+				onclick={closeLightbox}
+				aria-label="Close lightbox"
 			></button>
 		</div>
 	{/if}
